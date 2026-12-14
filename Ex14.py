@@ -1,24 +1,94 @@
-num1 = float(input("Introdueix el primer nombre: "))
-num2 = float(input("Introdueix el segon nombre: "))
+def menu_principal():
+    opcio = 0
+    while opcio < 1 or opcio > 4:
+        opcio = int(input(""" Elegeixi una opció:
+1. Calculadora decimal
+2. Calculadora real (floats)
+3. Canvis de base
+4. Sortir \n"""))
+        if opcio > 0 and opcio < 5:
+            return opcio
+        else:
+            print("L'opcio seleccionada no és correcte, torni-ho a provar!!\n")
 
-print("Suma:", num1 + num2)
-print("Resta:", num1 - num2)
-print("Multiplicació:", num1 * num2)
+def menu_calculadora():
+    opcio = 0
+    while opcio < 1 or opcio > 5:
+        opcio = int(input("""Elegeixi una opció:
+1. Suma
+2. Resta
+3. Multiplicació
+4. Divisió
+5. Sortir
+"""))
+        if opcio > 0 and opcio < 6:
+            return opcio
+        else:
+            print("L'opcio seleccionada no és correcte, torni-ho a provar!!\n")
 
-if num2 != 0:
-    print("Divisió:", num1 / num2)
-    print("Divisió entera:", num1 // num2)
-    print("Mòdul:", num1 % num2)
-else:
-    print("No es pot dividir entre zero.")
+def calculadora(opcio, conjunt):
+    if conjunt == 1:
+        a = int(input("Introdueixi el primer número: "))
+        b = int(input("Introdueixi el segon número: "))
+    else:
+        a = float(input("Introdueixi el primer número: "))
+        b = float(input("Introdueixi el segon número: "))
 
-print("Potència:", num1 ** num2)
+    match(opcio):
+        case 1:
+            print("Estic fent la suma! \n")
+            c = a + b
+            print("El resultat de sumar {} + {} és {}".format(a, b, c))
 
-print("\nCANVI DE BASE")
+        case 2:
+            print("Estic fent la resta! \n")
+            c = a - b
+            print("El resultat de restar {} - {} és {}".format(a, b, c))
 
-num_base = int(input("Introdueix un nombre enter: "))
+        case 3:
+            print("Estic fent la multiplicació! \n")
+            c = a * b
+            print("El resultat de multiplicar {} * {} és {}".format(a, b, c))
 
-print("Binari:", bin(num_base))
-print("Octal:", oct(num_base))
-print("Decimal:", num_base)
-print("Hexadecimal:", hex(num_base))
+        case 4:
+            print("Estic fent la divisió! \n")
+            c = a // b
+            print("El resultat de dividir {} / {} és {}".format(a, b, c))
+
+        case _:
+            print("Gràcies, fins aviat! \n")
+
+def canvis_base():
+    numero = input("Introdueixi el número que vol convertir: ")
+    base = int(input("""Introdueixi la base del número:
+2. Binari
+8. Octal
+10. Decimal
+16. Hexadecimal
+"""))
+    decimal = int(numero, base)
+    print("Binari:", bin(decimal))
+    print("Octal:", oct(decimal))
+    print("Decimal:", decimal)
+    print("Hexadecimal:", hex(decimal))
+
+
+# Programa Principal
+op = 1
+while op != 0:
+    op = menu_principal()
+    if op == 1:
+        print("Estic passant per la calculadora decimal! \n")
+        calculadora(menu_calculadora(), 1)
+
+    elif op == 2:
+        print("Estic passant per la calculadora real! \n")
+        calculadora(menu_calculadora(), 2)
+
+    elif op == 3:
+        print("Estic passant pels canvis de base! \n")
+        canvis_base()
+
+    else:
+        print("Gràcies per utilitzar la meva calculadora, fins un altre dia! \n")
+        op = 0
